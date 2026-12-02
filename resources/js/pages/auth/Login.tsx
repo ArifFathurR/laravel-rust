@@ -1,0 +1,117 @@
+import { Form, Head, Link, usePage } from '@inertiajs/react';
+
+interface SharedProps {
+    name?: string;
+    status?: string | null;
+    [key: string]: unknown;
+}
+
+export default function Login() {
+    const { name, status } = usePage<SharedProps>().props;
+
+    return (
+        <>
+            <Head title="Log in" />
+
+            <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 px-4 py-12 text-zinc-900">
+                <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
+                    <div className="mb-8 text-center">
+                        <Link
+                            href="/"
+                            className="inline-block text-sm font-medium text-zinc-500 transition hover:text-zinc-900"
+                        >
+                            {name ?? 'Laravel'}
+                        </Link>
+                        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-900">Masuk ke akun Anda</h1>
+                        <p className="mt-1 text-sm text-zinc-500">
+                            Masukkan email dan kata sandi untuk melanjutkan ke dashboard.
+                        </p>
+                    </div>
+
+                    {status && (
+                        <div
+                            role="status"
+                            className="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
+                        >
+                            {status}
+                        </div>
+                    )}
+
+                    <Form action="/login" method="post" className="space-y-5">
+                        {({ errors, processing }) => (
+                            <>
+                                <div>
+                                    <label htmlFor="email" className="block text-sm font-medium text-zinc-700">
+                                        Email
+                                    </label>
+                                    <input
+                                        id="email"
+                                        type="email"
+                                        name="email"
+                                        autoComplete="email"
+                                        autoFocus
+                                        required
+                                        placeholder="nama@example.com"
+                                        className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 shadow-xs transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 focus:outline-none"
+                                    />
+                                    {errors.email && <p className="mt-1.5 text-xs text-red-600">{errors.email}</p>}
+                                </div>
+
+                                <div>
+                                    <label htmlFor="password" className="block text-sm font-medium text-zinc-700">
+                                        Kata Sandi
+                                    </label>
+                                    <input
+                                        id="password"
+                                        type="password"
+                                        name="password"
+                                        autoComplete="current-password"
+                                        required
+                                        placeholder="••••••••"
+                                        className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 shadow-xs transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 focus:outline-none"
+                                    />
+                                    {errors.password && (
+                                        <p className="mt-1.5 text-xs text-red-600">{errors.password}</p>
+                                    )}
+                                </div>
+
+                                <div className="flex items-center justify-between">
+                                    <label className="flex items-center gap-2 text-sm text-zinc-600">
+                                        <input
+                                            type="checkbox"
+                                            name="remember"
+                                            value="1"
+                                            className="size-4 rounded border-zinc-300 text-zinc-900 focus:ring-zinc-900"
+                                        />
+                                        <span>Ingat saya</span>
+                                    </label>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    disabled={processing}
+                                    className="flex w-full items-center justify-center rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-zinc-800 focus:ring-2 focus:ring-zinc-900/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+                                >
+                                    {processing ? 'Memproses...' : 'Masuk'}
+                                </button>
+                            </>
+                        )}
+                    </Form>
+
+                    <p className="mt-6 text-center text-sm text-zinc-500">
+                        Belum punya akun?{' '}
+                        <Link href="/register" className="font-medium text-zinc-900 underline underline-offset-4">
+                            Daftar
+                        </Link>
+                    </p>
+                </div>
+
+                <p className="mt-6 text-center text-xs text-zinc-500">
+                    <Link href="/" className="underline underline-offset-4 transition hover:text-zinc-900">
+                        Kembali ke beranda
+                    </Link>
+                </p>
+            </div>
+        </>
+    );
+}
